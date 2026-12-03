@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Один кофе — Чебоксары, ЦУМ</title>
+  <meta name="description" content="Кофе, домашние десерты и свежая выпечка. Чебоксары, ЦУМ, первый этаж.">
+  <style>
+    :root { color-scheme: light; --paper:#f7efe3; --text:#261914; --brick:#952e25; --line:#72544544; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--paper); color:var(--text); font:1rem/1.55 system-ui,sans-serif; }
+    a { color:inherit; }
+    a:hover { text-decoration-thickness:2px; }
+    a:focus-visible, button:focus-visible, summary:focus-visible { outline:3px solid #bd7930; outline-offset:4px; }
+    img { display:block; width:100%; }
+    h1,h2,h3,p { margin:0; }
+    .wrap { width:min(1240px,calc(100% - 64px)); margin-inline:auto; }
+    .masthead { display:flex; align-items:center; justify-content:space-between; gap:20px; padding-block:20px; }
+    .brand { font-weight:900; letter-spacing:-.06em; font-size:1.4rem; text-decoration:none; }
+    nav,.actions { display:flex; flex-wrap:wrap; align-items:center; gap:12px 22px; }
+    nav a { font-weight:650; text-decoration:none; }
+    .hero { position:relative; isolation:isolate; display:flex; align-items:flex-end; min-height:clamp(510px,72vh,720px); color:#fff6e8; background:#40291e; overflow:hidden; }
+    .hero img,.hero::after { position:absolute; inset:0; width:100%; height:100%; z-index:-2; object-fit:cover; object-position:center 46%; }
+    .hero::after { content:""; z-index:-1; background:linear-gradient(90deg,#21110ded, #21110da0 48%, #21110d16 100%),linear-gradient(0deg,#21110d9e,transparent 60%); }
+    .intro { padding-block:clamp(50px,9vw,120px); }
+    .location { font-size:1rem; font-weight:700; }
+    h1 { font-size:clamp(4rem,13.3vw,11rem); font-weight:900; line-height:.83; letter-spacing:-.09em; margin:22px 0; }
+    .intro>p:not(.location) { max-width:30ch; font-size:clamp(1.1rem,2vw,1.45rem); }
+    .actions { margin-top:24px; }
+    .button { display:inline-flex; align-items:center; justify-content:center; min-height:48px; padding:10px 22px; border:1px solid transparent; border-radius:3px; font-weight:720; text-decoration:none; background:var(--brick); color:#fff8ed; }
+    .hero .button { background:var(--paper); color:var(--text); }
+    .hero .quiet { background:transparent; border-color:#fff6e89c; color:inherit; }
+    .button:hover { filter:brightness(.92); }
+    section { scroll-margin-top:18px; }
+    .section { padding-block:clamp(54px,9vw,112px); }
+    .head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:12px 24px; margin-bottom:32px; }
+    h2 { font:500 clamp(3rem,7.5vw,6.4rem)/.94 Georgia,serif; letter-spacing:-.07em; }
+    .menu { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; }
+    details { border-block-start:2px solid var(--text); padding-top:14px; }
+    summary { cursor:pointer; font:600 clamp(1.3rem,2.4vw,1.85rem)/1.15 Georgia,serif; padding-block:8px; }
+    details ul { list-style:none; margin:12px 0 0; padding:0; }
+    details li { border-bottom:1px solid var(--line); padding:10px 0; }
+    .visit { background:var(--brick); color:#fff4e4; }
+    .visit .wrap { display:grid; grid-template-columns:1.15fr 1fr; align-items:center; gap:24px; }
+    .visit address { font-style:normal; font-size:1.22rem; }
+    .visit .button { background:var(--paper); color:var(--text); }
+    .visit .quiet { color:inherit; background:transparent; border-color:#fff6e89c; }
+    footer { padding-block:25px; font-size:.9rem; }
+    @media(max-width:740px) {
+      .wrap { width:calc(100% - 36px); }
+      .masthead { align-items:flex-start; }
+      nav { justify-content:flex-end; gap:4px 12px; }
+      .hero { min-height:510px; }
+      .hero::after { background:linear-gradient(0deg,#21110df4,#21110d80 62%,#21110d20); }
+      .menu,.visit .wrap { grid-template-columns:1fr; }
+    }
+
+    .catalog-tools { display:flex; gap:16px; flex-wrap:wrap; margin-bottom:16px; }
+    .catalog-tools label { flex:1 1 240px; display:grid; gap:6px; font-weight:650; }
+    .catalog-tools input,.catalog-tools select { width:100%; min-height:46px; font:inherit; background:#fffaf2; color:var(--text); border:1px solid var(--line); border-radius:4px; padding:8px 12px; }
+    .catalog-note { color:#605047; margin-bottom:24px; }
+    .section .category { margin-top:30px; }
+    .category h3 { font:500 clamp(1.6rem,3.2vw,2.4rem)/1.1 Georgia,serif; margin-bottom:12px; }
+    .product-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr)); gap:8px 16px; }
+    .product { display:flex; align-items:center; gap:12px; min-height:88px; padding:12px; border-top:1px solid var(--line); background:#fff8ed; }
+    .product img { width:70px; height:70px; border-radius:4px; object-fit:cover; }
+    .product h4 { font-size:1rem; margin:0; }
+    .product p { font-weight:750; color:var(--brick); margin-top:3px; }
+    [hidden] { display:none !important; }
+
+    #menu { color:#41342d; }
+    #menu .head { margin-bottom:24px; }
+    #menu .head a { color:#705246; text-underline-offset:5px; }
+    .catalog-tools { gap:12px; margin-bottom:12px; }
+    .catalog-tools label { font-size:.9rem; color:#57443a; }
+    .catalog-tools input,.catalog-tools select {
+      border-color:#dfd0c0; border-radius:14px; background:#fbf5ec;
+      padding-inline:16px; font-size:1rem;
+    }
+    .catalog-note { font-size:.9rem; color:#6d5c50; }
+    .section .category { margin-top:clamp(28px,5vw,56px); }
+    .category h3 { margin-bottom:18px; letter-spacing:-.035em; }
+    .product-list { grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); gap:1px 28px; }
+    .product { position:relative; gap:14px; min-height:78px; padding:13px 0; border:0; border-bottom:1px solid #ded1c2; background:transparent; }
+    .product img { width:60px; height:60px; flex:0 0 60px; border-radius:12px; }
+    .product-copy { min-width:0; flex:1; display:flex; justify-content:space-between; align-items:baseline; gap:12px; }
+    .product h4 { font-weight:550; line-height:1.35; }
+    .product p { flex:none; white-space:nowrap; margin:0; font-weight:650; font-variant-numeric:tabular-nums; color:#725247; }
+
+    .photo-wall { position:relative; isolation:isolate; display:grid; align-items:end; min-height:clamp(440px,58vw,680px); overflow:hidden; background:#422d24; color:#fff6e9; }
+    .photo-mosaic { position:absolute; z-index:-2; inset:0; display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; grid-template-rows:repeat(2,minmax(0,1fr)); gap:3px; }
+    .photo-mosaic img { height:100%; object-fit:cover; }
+    .photo-mosaic img:first-child { grid-row:span 2; }
+    .photo-wall::after { content:""; position:absolute; z-index:-1; inset:0; background:linear-gradient(72deg,#271710f2 4%,#271710ad 46%,#27171014 83%),linear-gradient(0deg,#27171080,transparent 66%); }
+    .photo-wall-copy { padding-block:clamp(38px,7vw,90px); }
+    .photo-wall .button { background:var(--paper); color:var(--text); }
+    @media(max-width:620px) {
+      .photo-mosaic { grid-template-columns:repeat(3,minmax(0,1fr)); grid-template-rows:repeat(3,minmax(0,1fr)); }
+      .photo-mosaic img:first-child { grid-column:span 2; grid-row:span 1; }
+      .photo-wall::after { background:linear-gradient(0deg,#271710fa,#27171088 57%,#27171015); }
+    }
+    @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+
+    body { position:relative; isolation:isolate; background:#302219; color:#fff6e9; }
+    .photo-mosaic { position:fixed; inset:0; gap:0; grid-template-columns:repeat(4,minmax(0,1fr)); grid-template-rows:repeat(2,minmax(0,1fr)); }
+    .photo-mosaic img:first-child { grid-row:auto; grid-column:auto; }
+    .photo-mosaic img { width:100%; height:100%; filter:brightness(.64) saturate(.8); }
+    .masthead { color:#fff6e9; text-shadow:0 1px 8px #24130e; }
+    .hero,.photo-wall,.visit { background:transparent; }
+    .hero::after { background:linear-gradient(90deg,#21110de0,#21110d38); }
+    #menu { padding-inline:clamp(16px,4vw,56px); border-radius:22px; background:#f7efe3eb; }
+    .product { background:#fff8ed55; }
+    .visit { background:#261710c9; }
+    footer { text-shadow:0 1px 8px #24130e; }
+    @media(max-width:620px) {
+      .photo-mosaic { grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:repeat(4,minmax(0,1fr)); }
+      .hero::after { background:linear-gradient(0deg,#21110ded,#21110d38); }
+    }
+
+    .photo-mosaic { overflow:hidden; }
+    .photo-mosaic img { height:calc(100% + 90px); align-self:center; }
+    .photo-mosaic img:nth-child(n+5) { mask-image:linear-gradient(transparent,#000 90px); }
+    .photo-wall::after { background:radial-gradient(ellipse at 18% 70%,#261710d9,transparent 72%); }
+    .visit { background:transparent; }
+    .visit .wrap { background:#261710e0; border-radius:26px; padding:clamp(20px,5vw,56px); }
+    .catalog-tools input,.catalog-tools select { border-radius:28px; }
+    #menu .category { padding:clamp(16px,3vw,32px); border-radius:26px; background:#f4e7d8; }
+    .product-list { gap:10px; }
+    .product { border:0; border-radius:18px; padding:10px; background:#fff9ef; }
+    .product img { border-radius:14px; }
+    @media(max-width:620px) {
+      .photo-mosaic img:nth-child(n+3) { mask-image:linear-gradient(transparent,#000 90px); }
+    }
+    .nav-visit { background:var(--paper); color:var(--text); padding:7px 14px; border-radius:20px; text-shadow:none; }
+    .nav-visit:hover { background:#fffaf3; }
+  </style>
+</head>
+<body id="top">
+      <div class="photo-mosaic" aria-hidden="true">
+      <img src="https://i7.photo.2gis.com/images/branch/0/30258560077936671_5a28.jpg" alt="" fetchpriority="high">
+        <img loading="lazy" decoding="async" src="https://i1.photo.2gis.com/photo-gallery/68f2f234-5586-4d83-9b87-377013e5947e.jpg" alt="">
+        <img loading="lazy" decoding="async" src="https://i1.photo.2gis.com/images/branch/0/30258560077936734_65fe.jpg" alt="">
+        <img loading="lazy" decoding="async" src="https://i9.photo.2gis.com/images/branch/0/30258560077936699_29d5.jpg" alt="">
+        <img loading="lazy" decoding="async" src="https://i6.photo.2gis.com/photo-gallery/081725a2-f0b5-4e9d-8f16-b1e6cf727cb7.jpg" alt="">
+        <img loading="lazy" decoding="async" src="https://i1.photo.2gis.com/photo-gallery/b42489f2-a7da-442e-bdb8-59c9edd94ef2.jpg" alt="">
+        <img loading="lazy" decoding="async" src="https://i8.photo.2gis.com/photo-gallery/39dd49dc-dc77-4b3f-a536-6e2f8f57bca7.jpg" alt="">
+        <img loading="lazy" decoding="async" src="https://i4.photo.2gis.com/photo-gallery/1ca14ecb-2a9c-45dd-97ab-cdf7f1574210.jpg" alt="">
+      </div>
+  <header class="wrap masthead">
+    <a class="brand" href="#top">Один кофе</a>
+    <nav aria-label="Разделы сайта"><a href="#menu">Меню</a><a href="#photos">Фото</a><a class="nav-visit" href="#visit">Как найти</a></nav>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="title">
+
+      <div class="intro wrap">
+        <p class="location">Кофейня в ЦУМе · Чебоксары</p>
+        <h1 id="title">Один кофе</h1>
+        <p>Кофе, домашние десерты и свежая выпечка в центре города.</p>
+        <div class="actions"><a class="button" href="#menu">Посмотреть меню</a><a class="button quiet" href="#visit">Как найти</a></div>
+      </div>
+    </section>
+    <section class="section wrap" id="menu">
+      <div class="head"><h2>Меню</h2><a href="https://2gis.ru/cheboksary/prices/70000001060193158/offers">Полное меню и цены в 2ГИС</a></div>
+      <div class="catalog-tools" id="catalog-tools" hidden>
+        <label>Поиск по меню<input id="menu-search" type="search" placeholder="Например, капучино"></label>
+        <label>Категория<select id="menu-category"><option value="">Все категории</option><option value="70265201831779094">Горячий черный кофе</option><option value="70265201831779095">Горячий кофе с молоком</option><option value="70265201831779098">Не кофе, не чай</option><option value="70265201831779099">Авторские напитки</option><option value="70265201831779101">Фирменные чаи</option><option value="70265201831779102">Выпечка</option></select></label>
+      </div>
+      <p class="catalog-note">Цены из 2ГИС, меню обновлено 26 ноября 2026 года.</p>
+      <p id="menu-empty" role="status" hidden>По этому запросу ничего не найдено.</p>
+      <section class="category" data-category="70265201831779094">
+        <h3>Горячий черный кофе</h3>
+        <div class="product-list">
+          <article class="product">
+            <img loading="lazy" decoding="async" width="100" height="100" src="https://cachizer3.2gis.com/market/77c6f4ec-a319-4c68-882e-6ed3f84b59a8.jpg?h=240&amp;w=240" alt="Американо 200/300 мл">
+            <div class="product-copy"><h4>Американо 200/300 мл</h4><p>180 ₽</p></div>
+          </article>
+        </div>
+      </section>
+      <section class="category" data-category="70265201831779095">
+        <h3>Горячий кофе с молоком</h3>
+        <div class="product-list">
+          <article class="product">
+            <img loading="lazy" decoding="async" width="100" height="100" src="https://cachizer2.2gis.com/market/2e1e34f8-3e16-45df-8381-57b39cee9bad.jpg?h=240&amp;w=240" alt="Латте 300/400 мл">
+            <div class="product-copy"><h4>Латте 300/400 мл</h4><p>220 ₽</p></div>
+          </article>
+          <article class="product">
+            <img loading="lazy" decoding="async" width="100" height="100" src="https://cachizer1.2gis.com/market/76435f37-ff8d-4648-ad8e-cb330592c633.jpg?h=240&amp;w=240" alt="Капучино 200/300/400 мл">
+            <div class="product-copy"><h4>Капучино 200/300/400 мл</h4><p>200 ₽</p></div>
+          </article>
+        </div>
+      </section>
+
+
+      <section class="category" data-category="70265201831779098">
+        <h3>Не кофе, не чай</h3>
+        <div class="product-list">
+          <article class="product">
+            <img loading="lazy" decoding="async" width="100" height="100" src="https://cachizer3.2gis.com/market/6e332bfb-6f38-47b3-a233-6883942fff26.jpg?h=240&amp;w=240" alt="Цветущий ягодный смузи, 300 мл">
+            <div class="product-copy"><h4>Цветущий ягодный смузи, 300 мл</h4><p>280 ₽</p></div>
+          </article>
+          <article class="product">
+            <img loading="lazy" decoding="async" width="100" height="100" src="https://cachizer1.2gis.com/market/55913e9a-274e-4df9-b56c-e912421807a0.jpg?h=240&amp;w=240" alt="Сок свежевыжатый, 300 мл">
+            <div class="product-copy"><h4>Сок свежевыжатый, 300 мл</h4><p>270 ₽</p></div>
+          </article>
+        </div>
+      </section>
+      <section class="category" data-category="70265201831779099">
+        <h3>Авторские напитки</h3>
+        <div class="product-list">
+          <article class="product">
+            <img loading="lazy" decoding="async" width="100" height="100" src="https://cachizer1.2gis.com/market/2f0347be-1b5c-4158-a402-83e5d4cee649.jpg?h=240&amp;w=240" alt="Капучино Ириска 300 мл">
+            <div class="product-copy"><h4>Капучино Ириска 300 мл</h4><p>320 ₽</p></div>
+          </article>
+          <article class="product">
+            <img loading="lazy" decoding="async" width="100" height="100" src="https://cachizer2.2gis.com/market/61a7b7ab-c73f-469a-994a-f6a756ba8788.jpg?h=240&amp;w=240" alt="Капучино с халвой 300 мл">
+            <div class="product-copy"><h4>Капучино с халвой 300 мл</h4><p>320 ₽</p></div>
+          </article>
+          <article class="product">
+            <img loading="lazy" decoding="async" width="100" height="100" src="https://cachizer3.2gis.com/market/e64923cc-53b9-4035-be6b-df3de1291b78.jpg?h=240&amp;w=240" alt="Медовый айриш">
+            <div class="product-copy"><h4>Медовый айриш</h4><p>310 ₽</p></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="category" data-category="70265201831779101">
+        <h3>Фирменные чаи</h3>
+        <div class="product-list">
+          <article class="product">
+            <img loading="lazy" decoding="async" width="100" height="100" src="https://cachizer3.2gis.com/market/d40e5796-9c4b-45ec-a1e6-3832b9d3fcf5.jpg?h=240&amp;w=240" alt="Облепиховый чай 900 мл">
+            <div class="product-copy"><h4>Облепиховый чай 900 мл</h4><p>290 ₽</p></div>
+          </article>
+          <article class="product">
+            <img loading="lazy" decoding="async" width="100" height="100" src="https://cachizer3.2gis.com/market/7271510d-7a67-4195-b269-9a6bb485f215.jpg?h=240&amp;w=240" alt="Брусничный чай 900 мл">
+            <div class="product-copy"><h4>Брусничный чай 900 мл</h4><p>290 ₽</p></div>
+          </article>
+          <article class="product">
+            <img loading="lazy" decoding="async" width="100" height="100" src="https://cachizer3.2gis.com/market/6b8bdf01-fc86-49db-bb2e-64a60e8748af.jpg?h=240&amp;w=240" alt="Смородиновый чай с чабрецом 900 мл">
+            <div class="product-copy"><h4>Смородиновый чай с чабрецом 900 мл</h4><p>290 ₽</p></div>
+          </article>
+        </div>
+      </section>
+      <section class="category" data-category="70265201831779102">
+        <h3>Выпечка</h3>
+        <div class="product-list">
+          <article class="product">
+            <img loading="lazy" decoding="async" width="100" height="100" src="https://cachizer3.2gis.com/market/c2cd0fec-f505-4657-bef7-e75a5d34d2db.jpg?h=240&amp;w=240" alt="Сырники 150 гр">
+            <div class="product-copy"><h4>Сырники 150 гр</h4><p>280 ₽</p></div>
+          </article>
+        </div>
+      </section>
+
+
+
+
+
+
+
+    </section>
+    <section class="photo-wall" id="photos" aria-labelledby="photo-title">
+
+      <div class="wrap photo-wall-copy">
+        <h2 id="photo-title">Загляните<br>в «Один кофе»</h2>
+        <div class="actions"><a class="button" href="https://2gis.ru/cheboksary/gallery/firm/70000001060193158">Все фотографии в 2ГИС</a></div>
+      </div>
+    </section>
+    <section class="section visit" id="visit">
+      <div class="wrap">
+        <h2>Как нас найти</h2>
+        <div>
+          <address>Чебоксары, ул. Карла Маркса, 47<br><strong>ЦУМ, первый этаж</strong></address>
+          <div class="actions"><a class="button" href="https://2gis.ru/cheboksary/directions/points/%7C47.247591%2C56.134275%3B70000001060193158">Построить маршрут</a><a class="button quiet" href="tel:+79623213811">Позвонить</a></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">Дизайн-концепт для «Один кофе» · Роман Цыганов</footer>
+  <script>
+    const search = document.querySelector('#menu-search');
+    const categorySelect = document.querySelector('#menu-category');
+    const categories = document.querySelectorAll('.category');
+    const empty = document.querySelector('#menu-empty');
+    const normalize = value => value.trim().toLocaleLowerCase('ru').replaceAll('ё','е');
+
+    function filterMenu() {
+      const query = normalize(search.value);
+      let visible = 0;
+      for (const category of categories) {
+        let matches = 0;
+        const allowed = !categorySelect.value || categorySelect.value === category.dataset.category;
+        for (const item of category.querySelectorAll('.product')) {
+          item.hidden = !allowed || !normalize(item.querySelector('h4').textContent).includes(query);
+          if (!item.hidden) matches++;
+        }
+        category.hidden = matches === 0;
+        visible += matches;
+      }
+      empty.hidden = visible > 0;
+    }
+
+    search.addEventListener('input', filterMenu);
+    categorySelect.addEventListener('change', filterMenu);
+    document.querySelector('#catalog-tools').hidden = false;
+  </script>
+</body>
+</html>
